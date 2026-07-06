@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sam & Glori — Save the Date</title>
+<meta name="description" content="Save the date — Sam & Glori, 29 Juli 2029" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500;1,600&display=swap"
+  rel="stylesheet"
+/>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="flash-overlay" id="flashOverlay" aria-hidden="true"></div>
+
+<audio id="bgMusic" loop preload="none"></audio>
+<button type="button" class="music-toggle" id="musicToggle" aria-label="Putar/hentikan musik latar">
+  <span class="music-toggle__icon" id="musicToggleIcon">♪</span>
+</button>
+
+<main>
+
+  <!-- ============ COVER: PHOTOBOOTH MACHINE ============ -->
+  <section class="cover" id="cover">
+    <p class="cover__eyebrow" id="coverEyebrow"></p>
+    <h1 class="cover__names" id="coverNames">Sam &amp; Glori</h1>
+
+    <div class="machine-wrap">
+      <div class="machine" id="machine" role="button" tabindex="0"
+           aria-label="Ketuk untuk efek kilatan kamera">
+        <div class="machine__body">
+          <span class="machine__screw machine__screw--tl"></span>
+          <span class="machine__screw machine__screw--tr"></span>
+          <div class="machine__display">
+            <span class="machine__display-text" id="machineDisplayText">PRINTING…</span>
+          </div>
+          <div class="machine__slot"></div>
+        </div>
+
+        <div class="machine__strip-outer" id="machineStripOuter">
+          <div class="machine__strip-inner">
+            <img id="machineStripImg" src="" alt="" />
+          </div>
+        </div>
+      </div>
+      <p class="machine__label">Photobooth Print</p>
+    </div>
+
+    <p class="cover__date" id="coverDate"></p>
+    <a href="#mainCard" class="btn-outline" id="openInvitationBtn">Open Invitation</a>
+    <p class="cover__scroll-hint">↓ Gulir ke bawah</p>
+  </section>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero section">
+    <p class="eyebrow" id="eyebrow"></p>
+    <p class="hero__date" id="heroDate"></p>
+
+    <div class="card" id="mainCard" role="button" tabindex="0"
+         aria-label="Ketuk untuk efek kilatan kamera">
+      <div class="card__polaroid">
+        <img id="cardPolaroid" src="" alt="" />
+      </div>
+      <p class="card__eyebrow">Kami mengundang Anda dengan penuh cinta</p>
+      <h1 class="card__title">Save the<br />Date</h1>
+      <p class="card__subtitle" id="cardNames">Sam &amp; Glori</p>
+    </div>
+  </section>
+
+  <!-- ============ KISAH KITA ============ -->
+  <section class="story section">
+    <p class="story__title" id="storyTitle">Kisah Kita</p>
+    <p class="story__sub" id="storySub"></p>
+    <div class="story__timeline" id="storyTimeline"></div>
+  </section>
+
+  <!-- ============ DETAIL CARD ============ -->
+  <section class="detail-wrap section">
+    <div class="detail-card">
+      <p class="detail-card__eyebrow">Acara akan diselenggarakan pada</p>
+      <p class="detail-card__date" id="detailDate"></p>
+      <p class="detail-card__location" id="detailLocation"></p>
+      <p class="detail-card__message" id="detailMessage"></p>
+      <p class="detail-card__sign" id="detailSign"></p>
+
+      <div class="mini-strip" id="miniStrip" aria-hidden="true">
+        <span class="mini-strip__tape"></span>
+        <div id="miniStripFrames"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LOCATION ============ -->
+  <section class="location-wrap section">
+    <div class="location-card">
+      <p class="location-card__eyebrow" id="locationTitle"></p>
+      <p class="location-card__name" id="locationName"></p>
+      <p class="location-card__address" id="locationAddress"></p>
+      <p class="location-card__note" id="locationNote"></p>
+      <a class="btn-outline" id="locationMapsBtn" href="#" target="_blank" rel="noopener">Buka Google Maps</a>
+    </div>
+  </section>
+
+  <!-- ============ COUNTDOWN ============ -->
+  <section class="countdown-section section">
+    <p class="countdown-section__title" id="countdownTitle"></p>
+
+    <div class="countdown" aria-label="Hitung mundur menuju hari bahagia">
+      <div class="countdown__unit">
+        <div class="countdown__num" id="cdMonths">00</div>
+        <div class="countdown__label">Bulan</div>
+      </div>
+      <div class="countdown__sep">:</div>
+      <div class="countdown__unit">
+        <div class="countdown__num" id="cdDays">00</div>
+        <div class="countdown__label">Hari</div>
+      </div>
+      <div class="countdown__sep">:</div>
+      <div class="countdown__unit">
+        <div class="countdown__num" id="cdHours">00</div>
+        <div class="countdown__label">Jam</div>
+      </div>
+      <div class="countdown__sep">:</div>
+      <div class="countdown__unit">
+        <div class="countdown__num" id="cdMinutes">00</div>
+        <div class="countdown__label">Menit</div>
+      </div>
+      <div class="countdown__sep">:</div>
+      <div class="countdown__unit">
+        <div class="countdown__num" id="cdSeconds">00</div>
+        <div class="countdown__label">Detik</div>
+      </div>
+    </div>
+
+    <p class="countdown-section__note" id="countdownNote"></p>
+    <a class="btn-outline" href="#rsvp" id="addressButton">Kirim Alamat Anda</a>
+  </section>
+
+  <!-- ============ CLOSING PHOTO ============ -->
+  <section class="closing-photo" id="closingPhoto">
+    <div class="closing-photo__content">
+      <h2 class="closing-photo__names" id="closingNames">Sam &amp; Glori</h2>
+      <p class="closing-photo__q" id="closingQTitle">Ada Pertanyaan?</p>
+      <p class="closing-photo__text" id="closingQText"></p>
+      <p class="closing-photo__email" id="closingEmail"></p>
+      <a class="btn-outline" href="#top">Kembali ke Atas</a>
+    </div>
+  </section>
+
+  <!-- ============ RSVP / ADDRESS FORM ============ -->
+  <section class="rsvp section" id="rsvp">
+    <p class="rsvp__title" id="rsvpTitle"></p>
+    <p class="rsvp__deadline" id="rsvpDeadline"></p>
+
+    <form class="rsvp__form" id="rsvpForm">
+      <div class="rsvp__field">
+        <label for="fullName">Nama Lengkap*</label>
+        <input type="text" id="fullName" name="fullName" required placeholder="Nama Anda" />
+      </div>
+      <div class="rsvp__field">
+        <label for="mailingAddress">Alamat Pengiriman*</label>
+        <textarea id="mailingAddress" name="mailingAddress" required placeholder="Alamat lengkap"></textarea>
+      </div>
+      <div class="rsvp__field">
+        <label for="extraDetails">Catatan Tambahan?</label>
+        <textarea id="extraDetails" name="extraDetails" placeholder="Opsional"></textarea>
+      </div>
+      <button type="submit" class="btn-outline rsvp__submit">Kirim</button>
+      <p class="rsvp__status" id="rsvpStatus" role="status"></p>
+    </form>
+  </section>
+  <!-- ============ WISHES ============ -->
+  <section class="wishes section" id="wishes">
+    <p class="wishes__title" id="wishesTitle">Wishes</p>
+    <p class="wishes__sub" id="wishesSub"></p>
+
+    <div class="wishes__counts">
+      <div class="wishes__count wishes__count--yes">
+        <span class="wishes__count-num" id="countHadir">0</span>
+        <span class="wishes__count-label">Hadir</span>
+      </div>
+      <div class="wishes__count wishes__count--no">
+        <span class="wishes__count-num" id="countTidakHadir">0</span>
+        <span class="wishes__count-label">Tidak Hadir</span>
+      </div>
+      <div class="wishes__count wishes__count--maybe">
+        <span class="wishes__count-num" id="countRagu">0</span>
+        <span class="wishes__count-label">Masih Ragu</span>
+      </div>
+    </div>
+
+    <form class="rsvp__form wishes__form" id="wishesForm">
+      <div class="rsvp__field">
+        <label for="wishName">Nama</label>
+        <input type="text" id="wishName" name="wishName" required placeholder="Nama Anda" />
+      </div>
+      <div class="rsvp__field">
+        <label for="wishMessage">Ucapan &amp; Do'a</label>
+        <textarea id="wishMessage" name="wishMessage" required placeholder="Tulis ucapan & doa restu di sini"></textarea>
+      </div>
+      <div class="rsvp__field">
+        <label for="wishStatus">Konfirmasi Kehadiran</label>
+        <select id="wishStatus" name="wishStatus">
+          <option value="Hadir">Hadir</option>
+          <option value="Tidak Hadir">Tidak Hadir</option>
+          <option value="Masih Ragu">Masih Ragu</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-outline rsvp__submit">Kirim</button>
+      <p class="rsvp__status" id="wishesStatus" role="status"></p>
+    </form>
+
+    <div class="wishes__list" id="wishesList"></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  Dibuat dengan ❤️ — save the date interaktif
+</footer>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
